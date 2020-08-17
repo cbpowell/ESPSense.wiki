@@ -1,4 +1,3 @@
-# EFUN SH331W Smart Plug
 ## Product Links
 - [Amazon.com](https://www.amazon.com/EFUN-Motoring-Required-Appliance-Assistant/dp/B07DCJ7TDR)
 ## Configuration
