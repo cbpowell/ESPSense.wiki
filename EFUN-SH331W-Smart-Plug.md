@@ -1,4 +1,7 @@
-# ESPHome Configuration
+# EFUN SH331W Smart Plug
+## Product Links
+- [Amazon.com](https://www.amazon.com/EFUN-Motoring-Required-Appliance-Assistant/dp/B07DCJ7TDR)
+## Configuration
 Note this configuration uses substitution, for some variables and for the [ESPHome !secrets](https://esphome.io/guides/faq.html?highlight=secrets#tips-for-using-esphome) (requires a `secrets.yaml` file in the ESPHome directory).
 
 "Calibration" was done with a TP-Link HS110 plug and my Sense voltage measurement, but a more accurate calibration is certainly in order with something like a Kill-a-Watt.
