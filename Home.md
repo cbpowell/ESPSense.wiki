@@ -7,7 +7,7 @@ ESPSense supports a number of energy-monitoring commercial plugs, once they've b
 
 # Flashing ESPHome via OTA
 A detailed guide is in work, but at a high level the process is as follows:
-1. Use [Tuya Convert] (or another like process) to override the stock firmware with something that supports the uploading of .bin files from the browser.
+1. Use [Tuya Convert](https://github.com/ct-Open-Source/tuya-convert) (or another like process) to override the stock firmware with Tasmota or ESPurna, which allow uploading of .bin files from the browser. Personally, I've used ESPurna with success.
 2. Compile an ESPHome binary. I've found it easier to start with a basic, minimal functionality ESPHome configuration, and then do the more advanced configuration with the ESPHome tools (or Home Assistant).
 3. Flash that ESPHome binary via browser upload.
 4. Develop/finalize the full functionality ESPHome configuration you want, and flash that via ESPHome tools/Home Assitant.
