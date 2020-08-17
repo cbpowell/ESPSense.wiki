@@ -2,7 +2,7 @@ Welcome to the ESPSense wiki!
 
 
 # Known Supported Energy Monitoring Plugs
-ESPSense supports a number of energy-monitoring commercial plugs, once they've been flashed with ESPHome.
+ESPSense supports a number of energy-monitoring commercial plugs, once they've been flashed with ESPHome. The following pages provide the known working ESPHome configurations.
 * [[EFUN SH331W Smart Plug]]
 
 # Flashing ESPHome via OTA
