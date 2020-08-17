@@ -1,4 +1,5 @@
-## Product Links
+## Product Details
+10A, 1200W rating - but don't use it for anywhere near this much!
 - [Amazon.com](https://www.amazon.com/EFUN-Motoring-Required-Appliance-Assistant/dp/B07DCJ7TDR)
 ## Configuration
 Note this configuration uses substitution, for some variables and for the [ESPHome !secrets](https://esphome.io/guides/faq.html?highlight=secrets#tips-for-using-esphome) (requires a `secrets.yaml` file in the ESPHome directory).
