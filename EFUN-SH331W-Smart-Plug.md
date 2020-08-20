@@ -4,8 +4,6 @@
 ## Configuration
 Note this configuration uses substitution, for some variables and for the [ESPHome !secrets](https://esphome.io/guides/faq.html?highlight=secrets#tips-for-using-esphome) (requires a `secrets.yaml` file in the ESPHome directory). Or you can just replace the secret callouts with your values.
 
-https://github.com/cbpowell/ESPSense/wiki
-
 "Calibration" was done with a TP-Link HS110 plug and my Sense voltage measurement, but a more accurate calibration is certainly in order with something like a Kill-a-Watt.
 
 ```yaml
