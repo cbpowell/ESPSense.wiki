@@ -43,6 +43,7 @@ ota:
 captive_portal:
 
 # Enable logging
+# Can removed or set to a lesser level once you get things working
 logger:
   level: DEBUG
   baud_rate: 0 # Disable UART logging, we have no physical connections!
