@@ -11,3 +11,6 @@ A detailed guide is in work, but at a high level the process is as follows:
 2. Compile an ESPHome binary. I've found it easier to start with a basic, minimal functionality ESPHome configuration, and then do the more advanced configuration with the ESPHome tools (or Home Assistant).
 3. Flash that ESPHome binary via browser upload.
 4. Develop/finalize the full functionality ESPHome configuration you want, and flash that via ESPHome tools/Home Assitant.
+
+# Flashing ESPHome directly
+This takes a little more work, but some devices (non-Tuya based) have to be flashed directly the first time. You would need a USB-to-UART bridge (Arduino boards can fill this role!) attached directly to the UART interface on your device. [This guide](https://esphome.io/devices/sonoff_s20.html) on ESPHome covers the basic approach.
