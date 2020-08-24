@@ -41,12 +41,6 @@ services:
     volumes:
       # Default volume, to store backups of original firmware and logs
       - ./data/backups:/usr/bin/tuya-convert/backups
-      # Single-file volumes to grab logs
-      - ${PWD}/data/smarthack-mqtt.log:/usr/bin/tuya-convert/scripts/smarthack-mqtt.log
-      - ${PWD}/data/smarthack-psk.log:/usr/bin/tuya-convert/scripts/smarthack-psk.log
-      - ${PWD}/data/smarthack-udp.log:/usr/bin/tuya-convert/scripts/smarthack-udp.log
-      - ${PWD}/data/smarthack-web.log:/usr/bin/tuya-convert/scripts/smarthack-web.log
-      - ${PWD}/data/smarthack-wifi.log:/usr/bin/tuya-convert/scripts/smarthack-wif.log
       # Single-file volume to pass in a compiled ESPHome binary placed in the /files folder
       - ${PWD}/files/esphome.bin:/usr/bin/tuya-convert/files/esphome.bin
 ```
@@ -72,5 +66,5 @@ docker-compose exec tuya start
 4. Plug in the smart plug you want to convert, and put it in "pairing" mode per the appropriate method (usually holding a button for ~5 seconds).
 5. Hit ENTER. Tuya-Convert will begin to try and flash your compatible device.
 6. You should hopefully see progress, as Tuya-Convert flashes your device with an intermediate firmware.
-7. Upon an initial flash success, Tuya-Convert will ask what actual firmware you would like to flash to the device. Assuming you placed the ESPHome firmware in the `/files` folder, you should get three options: (0) return to stock, (1) flash espurna.bin, (2) flash tasmota.bin, or (3) flash esphome.bin. Type `3` to select ESPHome.
+7. Upon an initial flash success, Tuya-Convert will ask what actual firmware you would like to flash to the device. Assuming you placed the ESPHome firmware in the `/files` folder, you should get three options: (0) return to stock, (1) flash esphome.bin, (2) flash espurna.bin, or (3) flash tasmota.bin. Type `1` to select your ESPHome binary.
 8. Tuya-Convert should proceed to flash your ESPHome compiled binary to your device! Assuming everything went correctly, it should reboot after the flash and attempt to connect as you specified.
