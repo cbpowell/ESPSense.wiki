@@ -3,10 +3,10 @@ Welcome to the ESPSense wiki!
 
 # Known Supported Energy Monitoring Plugs
 ESPSense supports a number of energy-monitoring commercial plugs, once they've been flashed with ESPHome. The following pages provide the known working ESPHome configurations.
-* [[EFUN SH331W Smart Plug]] - 10A, low-profile
-* [[TOPGREENER TGWF115APM]] - 15A, UL Listed
-* [[TOPGREENER TGWF115PQM]] - 10A, UL Listed, low-profile
-* [[BN-Link Power Monitoring Plug]] (BNC-60/U133TJ)
+* [[EFUN SH331W Smart Plug]] - 10A, low-profile, OTA flashable (as of 8/24/20)
+* [[TOPGREENER TGWF115APM]] - 15A, UL Listed, OTA flashable (as of 8/24/20)
+* [[TOPGREENER TGWF115PQM]] - 10A, UL Listed, low-profile, OTA flashable (as of 8/24/20)
+* [[BN-Link Power Monitoring Plug]] (BNC-60/U133TJ) - 15A, low-profile, OTA flashable (as of 8/24/20)
 
 # Flashing ESPHome via OTA
 A detailed guide is in work, but at a high level the process is as follows:
