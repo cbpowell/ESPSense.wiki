@@ -1,20 +1,27 @@
 ## Product Details
-10A, 1200W rating - but don't use it for anywhere near this much!
+10A, 1200W rating - but don't use it for anywhere near this much, as the plug is NOT UL listed.
 - [Amazon.com](https://www.amazon.com/EFUN-Motoring-Required-Appliance-Assistant/dp/B07DCJ7TDR)
 ## Configuration
 Note this configuration uses substitution, for some variables and for the [ESPHome !secrets](https://esphome.io/guides/faq.html?highlight=secrets#tips-for-using-esphome) (requires a `secrets.yaml` file in the ESPHome directory). Or you can just replace the secret callouts with your values.
 
-"Calibration" was done with a TP-Link HS110 plug and my Sense voltage measurement, but a more accurate calibration is certainly in order with something like a Kill-a-Watt.
+[Configuration file](https://github.com/cbpowell/ESPSense/blob/master/configs/espsense-EFUN_SH331W.yml), reproduced below. Note below may be out of date to the repo configuration file, but is provided for reference:
 
 ```yaml
+
 #Configuration for EFUN SH3331W Smart Plug
 
 substitutions:
   plug_name: efun_plug1
-  # Higher value gives lower watt readout
-  current_res: "0.00245" # "Calibrated" with TP-Link HS110
-  # Lower value gives lower voltage readout
-  voltage_div: "883" # "Calibrated" with Sense voltage readouts
+  # Plug state to set upon powerup (or after power loss)
+  # See options here: https://esphome.io/components/switch/gpio.html
+  restore_mode: ALWAYS_ON
+  
+  # Base calibration to 90W lightbulb, Kill-a-Watt between plug and wall
+  # Detail calibration can be done with calibrate_linear sensor filters below
+  current_res: "0.00236"
+  voltage_div: "878"
+  # Increasing current_res reduces reported wattage
+  # Increasing voltage_div increases reported voltage
 
 esphome:
   name: ${plug_name}
@@ -22,6 +29,7 @@ esphome:
   board: esp01_1m
   includes:
     - espsense.h
+  # Uses the ESPAsyncUDP library
   libraries:
     - "ESPAsyncUDP"
     - "ArduinoJson-esphomelib@5.13.3"
@@ -43,27 +51,18 @@ ota:
 captive_portal:
 
 # Enable logging
-# Can removed or set to a lesser level once you get things working
 logger:
-  level: DEBUG
+  # level: DEBUG
   baud_rate: 0 # Disable UART logging, we have no physical connections!
 
-# Enable Home Assistant API
-# Used for Time, could possibly be replaced with sntp
+# Home Assistant API
+# Comment out if not using API, but you'll also need to remove the total_daily_energy and
+# time sensors below
 api:
-
-# Add custom component for ESPSense
-# Pull wattage from the "_Wattage" sensor (see below hlw8012 sensor config)
-custom_component:
-- lambda: |-
-    auto sensor_power = new ESPSense(id(${plug_name}_Wattage), 120);
-    return {sensor_power};
 
 time:
   - platform: homeassistant
     id: homeassistant_time
-
-
     
 binary_sensor:
   - platform: gpio
@@ -73,31 +72,39 @@ binary_sensor:
     name: "${plug_name}_button"
     on_press:
       then:
-        - switch.toggle: "${plug_name}_Relay"
-        - switch.toggle: "${plug_name}_LED_Blue"
+        - switch.toggle: "relay"
 
 switch:
+  # Main plug control relay
   - platform: gpio
-    name: "${plug_name}_Relay"
-    id: "${plug_name}_Relay"
+    name: "${plug_name} Relay"
+    id: "relay"
     pin: GPIO15
-    restore_mode: ALWAYS_ON
+    restore_mode: ${restore_mode}
+    # Use blue LED to indicate relay state
+    on_turn_on:
+      - switch.turn_on: "led_blue"
+    on_turn_off:
+      - switch.turn_off: "led_blue"
+    
   - platform: gpio
-    name: "${plug_name}_LED_Blue"
-    id: "${plug_name}_LED_Blue"
+    name: "${plug_name} Blue LED"
+    id: "led_blue"
     pin: GPIO2
     inverted: True
-    restore_mode: ALWAYS_ON
-  - platform: gpio
-    name: "${plug_name}_ESP_LED"
-    pin: GPIO4
+    restore_mode: ${restore_mode} # Matches relay
+  
+  # - platform: gpio
+  #   name: "${plug_name}_LED_Red"
+  #   pin: GPIO0
+  #   inverted: True
+  #   restore_mode: ALWAYS_OFF
+
+status_led:
+  # Use Red LED as ESPHome's built-in status indicator
+  pin:
+    number: GPIO0
     inverted: True
-    restore_mode: ALWAYS_ON
-  - platform: gpio
-    name: "${plug_name}_LED_Red"
-    pin: GPIO0
-    inverted: True
-    restore_mode: ALWAYS_OFF
 
 sensor:
   - platform: hlw8012
@@ -109,20 +116,39 @@ sensor:
     current_resistor: ${current_res}
     voltage_divider: ${voltage_div}
     current:
-      name: "${plug_name}_Amperage"
+      name: "${plug_name} Amperage"
       unit_of_measurement: A
+      filters:
+        # - calibrate_linear:
+        #   # Map X (from sensor) to Y (true value)
+        #   # At least 2 data points required
+        #   - 0.0 -> 0.0
+        #   - 1.0 -> 1.0 #load was on
     voltage:
-      name: "${plug_name}_Voltage"
+      name: "${plug_name} Voltage"
       unit_of_measurement: V
+      filters:
+        # - calibrate_linear:
+        #   # Map X (from sensor) to Y (true value)
+        #   # At least 2 data points required
+        #   - 0.0 -> 0.0
+        #   - 1.0 -> 1.0 #load was on
     power:
-      name: "${plug_name}_Wattage"
+      id: "wattage"
+      name: "${plug_name} Wattage"
       unit_of_measurement: W
-      id: "${plug_name}_Wattage"
+      filters:
+        # - calibrate_linear:
+        #   # Map X (from sensor) to Y (true value)
+        #   # At least 2 data points required
+        #   - 0.0 -> 0.0
+        #   - 1.0 -> 1.0 #load was on
     change_mode_every: 8
     update_interval: 3s
+    
   - platform: total_daily_energy
-    name: "${plug_name}_Total Daily Energy"
-    power_id: "${plug_name}_Wattage"
+    name: "${plug_name} Total Daily Energy"
+    power_id: "wattage"
     filters:
         # Multiplication factor from W to kW is 0.001
         - multiply: 0.001
@@ -130,8 +156,12 @@ sensor:
 
 # Extra sensor to keep track of plug uptime
   - platform: uptime
-    name: ${plug_name}_Uptime Sensor
-
+    name: ${plug_name} Uptime Sensor
+    
+custom_component:
+- lambda: |-
+    auto sensor_power = new ESPSense(id(wattage), 120);
+    return {sensor_power};
 ```
 
 # Attribution
