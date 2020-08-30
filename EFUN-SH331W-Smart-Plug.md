@@ -1,9 +1,14 @@
 ## Product Details
 10A, 1200W rating - but don't use it for anywhere near this much, as the plug is NOT UL listed.
 - [Amazon.com](https://www.amazon.com/EFUN-Motoring-Required-Appliance-Assistant/dp/B07DCJ7TDR)
+
 ## Configuration
 Note this configuration uses substitution, for some variables and for the [ESPHome !secrets](https://esphome.io/guides/faq.html?highlight=secrets#tips-for-using-esphome) (requires a `secrets.yaml` file in the ESPHome directory). Or you can just replace the secret callouts with your values.
 
+### Calibration
+The `current_res` and `voltage_div` values were calibrated using a Kill-a-Watt. The KaW was placed between the plug and the wall, with the load attached to the plug. A 90W bulb was used as a steady resistive load. Individual plugs will have variation on these values, and they can be adjusted as needed. Alternatively the [`calibrate_linear` ESPHome filter](https://esphome.io/components/sensor/index.html#calibrate-linear) can be used to further improve the calibration using multiple data points.
+
+### Configuration File
 [Configuration file](https://github.com/cbpowell/ESPSense/blob/master/configs/espsense-EFUN_SH331W.yml), reproduced below. Note below may be out of date to the repo configuration file, but is provided for reference:
 
 ```yaml
