@@ -1,5 +1,5 @@
 # Guide
-There's an [excellent overall guide](https://esphome-configs.io/guides/tuya-convert/) on the Tuya-Convert OTA process at ESPHome-configs.io.
+There's an [excellent overall guide](https://web.archive.org/web/20200929233908/https://esphome-configs.io/guides/tuya-convert/) on the Tuya-Convert OTA process that *was* at ESPHome-configs.io (site appears to be dead, so I'm pointing to the Web Archive for now).
 
 This guide uses the Docker image and a `docker-compose` file to avoid needing to permanently install all the required dependencies. The non-Docker approach is very similar if you prefer that route.
 
@@ -46,7 +46,7 @@ services:
 ```
 
 ## 3. Compile & locate your ESPHome binary
-[To be expanded] For now, reference the [ESPHome-configs.io instructions](https://esphome-configs.io/guides/tuya-convert/#if-youre-using-the-esphome-command-line-interface-cli) for this step.
+[To be expanded] For now, reference the [old ESPHome-configs.io instructions](https://web.archive.org/web/20200929233908/https://esphome-configs.io/guides/tuya-convert/#if-youre-using-the-esphome-command-line-interface-cli) for this step.
 
 ⚠️ **BE CAREFUL:** You'll be flashing this binary to your device, so you should make sure values like Wifi names and passwords are correct! You may want to leave the `ota:` and `ap:` (fallback hotspot) keys in your ESPHome config, until you're sure everything is working right.
 
